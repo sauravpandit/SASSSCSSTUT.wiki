@@ -4,8 +4,9 @@ In SASS/SCSS we can define a variable for holding color "red" and will use that 
 
 * SCSS variable start with $ sign.
 * SCSS variables do not become part of actual CSS file it will only provide the value.
-* variable make code flexible and readable
+* variable make code flexible and readable and increase code re-usability.
 * variable can hold any valid css property value 
+* we can assign one variable to other variable
 
 A great way of using variable would be defining color for different component of application like below.
 Here I have defined four variables for different purpose.
