@@ -39,3 +39,10 @@ We can write mixin with CSS selector inside it and then include it at root level
 `}`
 
 `@include fancy-links;`
+
+## Mixin with arguments
+We can pass arguments in mixin and later use argument name as variable name. In the example below we are creating a mixin with argument **$radius** with default value **6px**
+
+`@mixin rounded($radius: 6px) {`
+  `border-radius: $radius;`
+`}`
