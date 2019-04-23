@@ -58,6 +58,8 @@ We can pass multiple arguments and inside code argument value will be unfolded i
 
 ## Passing context into mixin
 Sass 3.2 added the @content directive, which allows us to pass a content block into a mixin. This mean we can write selector inside mixin and pass the content later for that selector. The content of the selector will be dynamic in this case.
+**In addition to taking arguments, a mixin can take an entire block of styles, known as a content block**
+**A mixin can include multiple @content at-rules. If it does, the content block will be included separately for each @content.**
 
 `@mixin apply-to-ie6-only {`
   `* html {`
@@ -128,5 +130,31 @@ Generate
   `}`
   `to {`
     `opacity: 100%;`
+  `}`
+`}`
+
+## context-specificity 
+Instead of creating many .component--modifiers or chaining modifying classes, we can better separate our concerns by defining a style’s context specificity.
+
+`@mixin create-context($classes...) {`
+  `@each $class in $classes {`
+    `.#{$class} & {`
+      `@content;`
+    `}`
+  `}`
+`}`
+
+`@mixin context--alternate-template {`
+  `@include create-context(about, blog) {`
+    `@content;`
+  `}`
+`}`
+
+`.header {`
+  `height: 12em;`
+  `background: red;`
+
+  `@include context--alternate-template {`
+    `background: green;`
   `}`
 `}`
