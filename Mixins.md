@@ -46,3 +46,87 @@ We can pass arguments in mixin and later use argument name as variable name. In 
 `@mixin rounded($radius: 6px) {`
   `border-radius: $radius;`
 `}`
+
+##Passing multiple arguments as var-args
+We can pass multiple arguments and inside code argument value will be unfolded in order. In our case if we pass only 1 argument then only the for box-shadow will work. if we pass two then first box shadow and moz-box-shadow will work. Just add three dots after argument name.
+
+`@mixin box-shadow($shadows...) {`
+  `box-shadow: $shadows;`
+  `-moz-box-shadow: $shadows;`
+  `-webkit-box-shadow: $shadows;`
+`}`
+
+## Passing context into mixin
+Sass 3.2 added the @content directive, which allows us to pass a content block into a mixin. This mean we can write selector inside mixin and pass the content later for that selector. The content of the selector will be dynamic in this case.
+
+`@mixin apply-to-ie6-only {`
+  `* html {`
+    `@content`
+  `}`
+`}`
+
+`@include apply-to-ie6-only {`
+  `#logo {`
+    `background-image: url(/logo.gif);`
+  `}`
+`}`
+
+It will generate
+
+`* html #logo {`
+  `background-image: url(/logo.gif);`
+`}`
+
+Keyframes are a good example of content duplication. Rather than rewriting the declarations for each vendor-specific selector, we can instead write a mixin to do it for us.
+
+`@mixin keyframes($name) {`
+  `@-webkit-keyframes #{$name} {`
+    `@content;`
+  `}`
+
+  `@-moz-keyframes #{$name} {`
+    `@content;`
+  `}`
+
+  `@keyframes #{$name} {`
+    `@content;`
+  `}`
+`}`
+
+`@include keyframes(fadeIn) {`
+  `from {`
+    `opacity: 0%;`
+  `}`
+  `to {`
+    `opacity: 100%;`
+  `}`
+`}`
+
+Generate
+
+`@-webkit-keyframes fadeIn {`
+  `from {`
+    `opacity: 0%;`
+  `}`
+  `to {`
+    `opacity: 100%;`
+  `}`
+`}`
+
+`@-moz-keyframes fadeIn {`
+  `from {`
+    `opacity: 0%;`
+  `}`
+  `to {`
+    `opacity: 100%;`
+  `}`
+`}`
+
+`@keyframes fadeIn {`
+  `from {`
+    `opacity: 0%;`
+  `}`
+  `to {`
+    `opacity: 100%;`
+  `}`
+`}`
