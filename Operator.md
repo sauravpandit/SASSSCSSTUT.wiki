@@ -1,0 +1,2 @@
+SCSS support basic arithmetic. We have to take care of datatype in order to to that otherwise we will get in-consistence result.
+SCSS can perform color arithmetic. If we add #333 + #777 we will get #aaaaaa. The reason behind this is it is adding red/blue/green part individually and remember we are using hex encoding here. 
