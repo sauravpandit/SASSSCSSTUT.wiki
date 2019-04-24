@@ -1,0 +1,1 @@
+Like css SCSS also support function. SCSS has one advantage that it will let you create your own function. 
