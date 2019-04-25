@@ -1,0 +1,1 @@
+SCSS let us extends other element selector's style to create new style.
