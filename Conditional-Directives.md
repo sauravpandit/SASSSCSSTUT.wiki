@@ -33,3 +33,22 @@ SCSS support for loop and for each loop
     `background-image: url('/img/#{$speaker}.png');`
   `}`
 `}`
+
+Loop over map in SCSS
+
+`$font-sizes: (tiny: 8px, small: 11px, medium: 13px, large: 18px);`
+`@each $name, $size in $font-sizes {`
+  `.#{$name} {`
+    `font-size: $size;`
+  `}`
+`}`
+
+While loop
+
+`$j: 8;`
+`@while $j >= 2 {`
+  `.picture-#{$j} {`
+    `width: $j * 10%;`
+  `}`
+  `$j: $j - 2;`
+`}`
